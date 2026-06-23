@@ -1,0 +1,9 @@
+﻿global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+global using QuickBite.Data;
+global using Scalar.AspNetCore;
+global using Microsoft.EntityFrameworkCore;
+global using QuickBite.Models;
+global using System.Net;
+global using System.ComponentModel.DataAnnotations;
+global using Microsoft.AspNetCore.Mvc;
