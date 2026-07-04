@@ -63,10 +63,10 @@
                   </td>
                   <td class="pe-3 text-end">
                     <div class="d-flex gap-2 justify-content-end">
-                      <button class="btn btn-sm btn-outline-success">
+                      <button class="btn btn-sm btn-outline-success" @click="editMenuItem(menuItem.id)">
                         <i class="bi bi-pencil-square"></i>
                       </button>
-                      <button class="btn btn-sm btn-outline-danger">
+                      <button class="btn btn-sm btn-outline-danger" @click="removeMenuItem(menuItem.id)">
                         <i class="bi bi-trash3-fill"></i>
                       </button>
                     </div>
@@ -96,6 +96,7 @@ const router = useRouter()
 
 const fetchMenuItems = async () => {
   loading.value = true
+  menuItems.length = 0 // Clear list before fetching
   try {
     let result = await menuItemService.getMenuItems()
     
@@ -105,6 +106,25 @@ const fetchMenuItems = async () => {
     console.log('Error fetch menu items:', error)
   } finally {
     loading.value = false
+  }
+}
+
+const editMenuItem = (id) => {
+  router.push({ name: APP_ROUTE_NAMES.EDIT_MENU_ITEM, params: { id } })
+}
+
+const removeMenuItem = async (id) => {
+  if (confirm('Are you sure you want to delete this menu item?')) {
+    try {
+      await menuItemService.deleteMenuItem(id)
+      const index = menuItems.findIndex((item) => item.id === id)
+      if (index !== -1) {
+        menuItems.splice(index, 1)
+      }
+    } catch (error) {
+      alert('Failed to delete menu item.')
+      console.error(error)
+    }
   }
 }
 
