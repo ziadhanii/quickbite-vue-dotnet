@@ -5,7 +5,7 @@ export default {
 </script>
 
 <template>
-  <h1>this is OrderConfirmation</h1>
+  <h1>this is Order Confirmation Page</h1>
 </template>
 
 <style scoped></style>

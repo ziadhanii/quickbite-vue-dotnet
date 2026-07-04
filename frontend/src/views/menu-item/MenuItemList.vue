@@ -5,7 +5,7 @@ export default {
 </script>
 
 <template>
-  <h1>this is MenuItemList</h1>
+  <h1>this is Menu Item List Page</h1>
 </template>
 
 <style scoped></style>
