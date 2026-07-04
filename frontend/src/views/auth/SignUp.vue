@@ -4,6 +4,8 @@ export default {
 }
 </script>
 
-<template></template>
+<template>
+  <h1>this is SignUp</h1>
+</template>
 
 <style scoped></style>
