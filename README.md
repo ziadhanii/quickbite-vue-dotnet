@@ -1,5 +1,7 @@
 # QuickBite
 
+**Live demo:** https://ziadhanii.github.io/quickbite-vue-dotnet/
+
 A full-stack food ordering app: a Vue 3 single-page front end on top of an ASP.NET Core Web API.
 
 ## Features
