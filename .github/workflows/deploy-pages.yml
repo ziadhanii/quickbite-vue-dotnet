@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
-      - run: npm run build -- --base-href /quickbite-vue-dotnet/
+      - run: npm run build -- --base=/quickbite-vue-dotnet/
       - name: Locate site output
         run: |
           out=$(find . -name index.html -not -path "*/node_modules/*" | grep -v '^./src/' | head -1)
