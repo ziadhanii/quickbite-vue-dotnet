@@ -4,6 +4,7 @@ builder.Services.AddDependencies(builder.Configuration);
 
 var app = builder.Build();
 
+await app.MigrateDatabaseAsync();
 await app.SeedIdentityAsync();
 
 app.UseExceptionHandler();

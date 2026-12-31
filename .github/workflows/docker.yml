@@ -1,0 +1,46 @@
+name: Docker build and smoke test
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the images
+        run: docker compose build
+
+      - name: Start SQL Server, the API and the web client
+        run: docker compose up -d
+
+      - name: Wait for the API and its database
+        run: |
+          for i in $(seq 1 60); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/swagger/index.html || true)
+            if [ "$code" = "200" ]; then echo "API is up after $((i*5))s"; break; fi
+            sleep 5
+          done
+
+      - name: Smoke test the API
+        run: |
+          set -e
+          echo "--- Swagger UI"
+          curl -s -o /dev/null -w 'swagger/index.html %{http_code}\n' http://localhost:8080/swagger/index.html
+          echo "--- OpenAPI document"
+          curl -s http://localhost:8080/swagger/v1/swagger.json | head -c 400; echo
+          echo "--- Menu items endpoint"
+          curl -s -o /dev/null -w 'api/menuitem %{http_code}\n' http://localhost:8080/api/menuitem
+          echo "--- Web client"
+          curl -s -o /dev/null -w 'web / %{http_code}\n' http://localhost:5173/
+
+      - name: Container state
+        if: always()
+        run: docker compose ps
+
+      - name: Logs
+        if: always()
+        run: docker compose logs --no-color --tail 60

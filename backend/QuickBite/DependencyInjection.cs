@@ -16,7 +16,7 @@ public static class DependencyInjection
             .AddSwaggerServices()
             .AddFluentValidationConfig()
             .AddMapsterConfig()
-            .AddCorsServices();
+            .AddCorsServices(configuration);
 
         services.AddSingleton(TimeProvider.System);
 
@@ -36,14 +36,18 @@ public static class DependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddCorsServices(this IServiceCollection services)
+    private static IServiceCollection AddCorsServices(this IServiceCollection services, IConfiguration configuration)
     {
+        // Origins come from configuration so the same build serves localhost, Docker and the deployed site.
+        var configured = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+        var origins = configured.Length > 0 ? configured : ["http://localhost:5173"];
+
         services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>
             {
                 policy
-                    .WithOrigins("http://localhost:5173")
+                    .WithOrigins(origins)
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials();
