@@ -37,3 +37,9 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Screenshots
+
+| Home page |
+|:--:|
+| <img src="docs/screenshots/home-page.png" alt="Home, Orders and Admin in the navbar, with the cart badge and account links." width="420"> |
