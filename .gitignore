@@ -371,3 +371,8 @@ MigrationBackup/
 FodyWeavers.xsd
 
 .idea
+# Menu item photos are content served by the API, not build output
+!backend/QuickBite/wwwroot/
+!backend/QuickBite/wwwroot/images/
+!backend/QuickBite/wwwroot/images/*.jpg
+!backend/QuickBite/wwwroot/images/CREDITS.md
