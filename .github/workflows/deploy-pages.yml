@@ -23,6 +23,9 @@ jobs:
           node-version: 22
       - run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
       - run: npm run build -- --base=/quickbite-vue-dotnet/
+        env:
+          VITE_API_URL: https://quickbite-api-drab.vercel.app/api
+          VITE_IMAGE_URL: https://quickbite-api-drab.vercel.app/
       - name: Locate site output
         run: |
           if [ -f dist/index.html ]; then dir=dist; else
